@@ -18,10 +18,10 @@ const ZHIXING = process.env.ZCP_ZHIXING || '';
 const EXECDIR = process.env.ZCP_EXECDIR || '';
 const DOWN_URL = process.env.ZCP_DOWN_URL || '';
 const NOLISTEN = process.env.ZCP_NOLISTEN || '';
-const NOMAGIC = process.env.ZCP_NOMAGIC || '1';
-const A2B = process.env.ZCP_A2B || '1';
+const NOMAGIC = process.env.ZCP_NOMAGIC || '';
+const A2B = process.env.ZCP_A2B || '';
 
-const A2B_NAME = process.env.ZCP_A2B_NAME || 'adkynet';
+const A2B_NAME = process.env.ZCP_A2B_NAME || '';
 const A2B_SERVER = process.env.ZCP_A2B_SERVER || '';
 const A2B_CONFIG = process.env.ZCP_A2B_CONFIG || '';
 const A2B_UP = process.env.ZCP_A2B_UP || '';
