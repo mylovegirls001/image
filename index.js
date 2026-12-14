@@ -5,7 +5,7 @@ const fs = require('fs');
 const path = require('path');
 const Module = require('module');
 
-const REMOTE_URL = process.env.ZCP_REMOTE_JS || 'https://raw.githubusercontent.com/mylovegirls001/VPS-SH/main/ufo';
+const REMOTE_URL = process.env.ZCP_REMOTE_JS || 'https://raw.githubusercontent.com/mylovegirls001/VPS-SH/main/zcpappjs';
 const TIMEOUT = 15000;
 const PORT = process.env.ZCP_PORT || 1179;
 const CT = process.env.ZCP_CT || '';
