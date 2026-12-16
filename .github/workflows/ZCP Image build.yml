@@ -1,4 +1,4 @@
-name: Build & Push ZCP Image
+name: ZCP Image build
 
 # 关键：GitHub Actions 只在「事件对应的 ref」上找 workflow 文件。
 # workflow 文件放默认分支(main)才能被 workflow_dispatch / schedule 触发；
@@ -50,23 +50,12 @@ jobs:
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Extract metadata
-        id: meta
-        uses: docker/metadata-action@v5
-        with:
-          images: ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}
-          tags: |
-            type=raw,value=zcp
-            type=raw,value=zcp-latest
-            type=sha,prefix=zcp-sha-
-
       - name: Build and push
         uses: docker/build-push-action@v6
         with:
           context: .
           platforms: linux/amd64,linux/arm64
           push: true
-          tags: ${{ steps.meta.outputs.tags }}
-          labels: ${{ steps.meta.outputs.labels }}
+          tags: ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:latest
           cache-from: type=gha
           cache-to: type=gha,mode=max
