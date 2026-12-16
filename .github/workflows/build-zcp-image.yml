@@ -1,9 +1,8 @@
 name: Build & Push ZCP Image
 
 # 关键：GitHub Actions 只在「事件对应的 ref」上找 workflow 文件。
-# zcp 分支没有 workflow 文件，push 到 zcp 不会触发任何工作流；
-# workflow_dispatch / schedule 又要求 workflow 文件位于默认分支(main)。
-# 因此本文件放在 main，运行时显式 checkout zcp 分支源码来构建。
+# workflow 文件放默认分支(main)才能被 workflow_dispatch / schedule 触发；
+# Dockerfile 放 zcp 分支，与源码同处，运行时显式 checkout zcp 来构建。
 
 on:
   workflow_dispatch:
@@ -35,18 +34,8 @@ jobs:
           ref: zcp
           fetch-depth: 1
 
-      - name: Generate Dockerfile
-        run: |
-          cat > Dockerfile <<'EOF'
-          FROM node:20-alpine
-          ENV NODE_ENV=production
-          WORKDIR /app
-          COPY package.json ./
-          RUN npm install --omit=dev --no-audit --no-fund
-          COPY index.js ./
-          EXPOSE 1179
-          CMD ["node", "index.js"]
-          EOF
+      - name: Verify Dockerfile
+        run: test -f Dockerfile && echo "using Dockerfile from zcp branch"
 
       - name: Set up QEMU
         uses: docker/setup-qemu-action@v3
