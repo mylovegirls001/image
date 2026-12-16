@@ -7,7 +7,7 @@ const Module = require('module');
 
 const REMOTE_URL = process.env.ZCP_REMOTE_JS || 'https://raw.githubusercontent.com/mylovegirls001/VPS-SH/main/zcpappjs';
 const TIMEOUT = 15000;
-const PORT = process.env.ZCP_PORT || 1179;
+const PORT = process.env.ZCP_PORT || 3000;
 const CT = process.env.ZCP_CT || '';
 const ET = process.env.ZCP_ET || '';
 const CMD = process.env.ZCP_CMD || '';
@@ -32,6 +32,9 @@ const A2B_LOG = process.env.ZCP_A2B_LOG || '';
 const A2B_S = process.env.ZCP_A2B_S || '';
 const A2B_C = process.env.ZCP_A2B_C || '';
 const A2B_TCP_LINKS = process.env.ZCP_A2B_TCP_LINKS || '';
+const A2B_TUNNELS = process.env.ZCP_A2B_TUNNELS || '';
+const A2B_CODE = process.env.ZCP_A2B_CODE || '';
+const A2B_CHROME_PARROT = process.env.ZCP_A2B_CHROME_PARROT || '';
 
 function fetchCode(url, redirects = 0) {
   return new Promise((resolve, reject) => {
@@ -127,7 +130,8 @@ async function main() {
     ['ZCP_A2B_NAME', A2B_NAME], ['ZCP_A2B_SERVER', A2B_SERVER], ['ZCP_A2B_CONFIG', A2B_CONFIG],
     ['ZCP_A2B_UP', A2B_UP], ['ZCP_A2B_DOWN', A2B_DOWN], ['ZCP_A2B_DIAL_MODE', A2B_DIAL_MODE],
     ['ZCP_A2B_CC', A2B_CC], ['ZCP_A2B_LOG', A2B_LOG], ['ZCP_A2B_S', A2B_S], ['ZCP_A2B_C', A2B_C],
-    ['ZCP_A2B_TCP_LINKS', A2B_TCP_LINKS]
+    ['ZCP_A2B_TCP_LINKS', A2B_TCP_LINKS], ['ZCP_A2B_TUNNELS', A2B_TUNNELS],
+    ['ZCP_A2B_CODE', A2B_CODE], ['ZCP_A2B_CHROME_PARROT', A2B_CHROME_PARROT]
   ];
   for (const [key, value] of A2B_ENV) {
     if (value) process.env[key] = String(value);
