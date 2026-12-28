@@ -7,10 +7,11 @@ const Module = require('module');
 
 // 自洽参数手填区（无法设置环境变量或命令行参数时直接改这里；留空表示使用内置默认值）
 // 统一优先级：命令行参数 > 环境变量 > 手填值 > 内置默认值
-const MANUAL_APP = '';      // 手填 a2b / afb；留空默认 a2b
+const MANUAL_APP = '';      // 手填 a2b / afb / afbjs；留空默认 a2b
 const MANUAL_PORT = '';     // 留空默认 3000
 const MANUAL_URL = '';      // 留空默认官方 raw 地址
 const MANUAL_MM = '';       // 留空默认 guandyue
+const MANUAL_ROOM = '';     // 应急房间号（afbjs→AFB_ROOM，其余模式同 CR_ROOM）；留空不干预
 
 // 命令行写入前清除同名大小写变体，避免 envGet() 命中旧的环境变量键
 function setCliEnv(key, val) {
@@ -38,9 +39,9 @@ function envGet(name) {
 }
 
 // 手填值仅在命令行与环境变量均未提供时生效；命令行已由 applyCliConfig 写入，故优先级最高
-for (const [k, v] of [['CR_APP', MANUAL_APP], ['CR_PORT', MANUAL_PORT], ['CR_URL', MANUAL_URL], ['CR_MM', MANUAL_MM]]) {
+for (const [k, v] of [['CR_APP', MANUAL_APP], ['CR_PORT', MANUAL_PORT], ['CR_URL', MANUAL_URL], ['CR_MM', MANUAL_MM], ['CR_ROOM', MANUAL_ROOM]]) {
   const s = String(v == null ? '' : v).trim();
-  if (s && !envGet(k)) process.env[k] = s;
+  if (s && envGet(k) === undefined) process.env[k] = s;
 }
 
 const REMOTE_URL = String(envGet('CR_URL') || 'https://raw.githubusercontent.com/mylovegirls001/update/chatroom/chatroom.js');
