@@ -1,0 +1,12 @@
+{
+  "name": "chatroom",
+  "version": "1.0.0",
+  "private": true,
+  "description": "实时聊天室",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
